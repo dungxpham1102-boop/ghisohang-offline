@@ -1,7 +1,7 @@
 {
-  "name": "ghisohang-windows",
+  "name": "ghisohang-windows-offline",
   "version": "1.0.0",
-  "description": "Ghi Sổ Hàng - Phần mềm quản lý bán hàng trên Windows",
+  "description": "Ghi Sổ Hàng Offline - Phần mềm quản lý bán hàng Offline không giới hạn trên Windows",
   "main": "electron/main.cjs",
   "private": true,
   "scripts": {
@@ -15,9 +15,9 @@
     "electron-builder": "^25.1.8"
   },
   "build": {
-    "appId": "vn.ghisohang.desktop",
-    "productName": "Ghi So Hang",
-    "artifactName": "GhiSoHang-Setup-${version}-${arch}.${ext}",
+    "appId": "vn.ghisohang.offline.desktop",
+    "productName": "Ghi So Hang Offline",
+    "artifactName": "GhiSoHang-Offline-Setup-${version}-${arch}.${ext}",
     "directories": {
       "output": "dist",
       "buildResources": "build"
@@ -50,11 +50,11 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "Ghi Sổ Hàng",
+      "shortcutName": "Ghi Sổ Hàng Offline",
       "deleteAppDataOnUninstall": false
     },
     "portable": {
-      "artifactName": "GhiSoHang-Portable-${version}-${arch}.${ext}"
+      "artifactName": "GhiSoHang-Offline-Portable-${version}-${arch}.${ext}"
     }
   }
 }

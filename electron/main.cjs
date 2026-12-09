@@ -16,6 +16,15 @@ const { sendRawBytesToPrinter, shutdownRawPrinter } = require('./raw-printer.cjs
 
 const APP_DIR = path.resolve(__dirname, '..', 'app');
 const ESC_DRAWER_PULSE = Buffer.from([0x1b, 0x70, 0x00, 0x19, 0xfa]);
+let PKG_META = {};
+try {
+  PKG_META = JSON.parse(fs.readFileSync(path.resolve(__dirname, '..', 'package.json'), 'utf8'));
+} catch (_) {}
+const APP_ID = (PKG_META.build && PKG_META.build.appId) || 'vn.ghisohang.desktop';
+const WINDOW_TITLE =
+  (PKG_META.build && PKG_META.build.nsis && PKG_META.build.nsis.shortcutName) ||
+  (PKG_META.build && PKG_META.build.productName) ||
+  'Ghi Sổ Hàng';
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -223,7 +232,7 @@ function createMainWindow() {
     height: 820,
     minWidth: 900,
     minHeight: 600,
-    title: 'Ghi Sổ Hàng',
+    title: WINDOW_TITLE,
     autoHideMenuBar: true,
     backgroundColor: '#fffcf4',
     ...(fs.existsSync(iconCandidate) ? { icon: iconCandidate } : {}),
@@ -444,7 +453,7 @@ function registerIpcHandlers() {
 
 app.whenReady().then(() => {
   if (process.platform === 'win32') {
-    app.setAppUserModelId('vn.ghisohang.desktop');
+    app.setAppUserModelId(APP_ID);
   }
 
   session.defaultSession.setPermissionRequestHandler((_webContents, permission, callback) => {
