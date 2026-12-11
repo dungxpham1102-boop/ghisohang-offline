@@ -174,14 +174,14 @@ $src.Dispose()
 }
 
 function checkVisnamTemplates() {
-  const expected = ["Hoadon_FileMau.xlsx", "Hoadon_CK_FileMau.xlsx"];
+  const expected = ["HoadonBH_FileMau.xlsx", "Hoadon_FileMau.xlsx", "Hoadon_CK_FileMau.xlsx"];
   const missing = expected.filter((f) => !fs.existsSync(path.join(templatesDir, f)));
   if (missing.length > 0) {
     console.warn("\n[LƯU Ý] Thư mục app/templates/ còn thiếu các file mẫu Visnam:");
     for (const f of missing) {
       console.warn("  - app/templates/" + f);
     }
-    console.warn("Hãy chép 2 file mẫu Excel này vào thư mục app/templates/ trước khi chạy npm run build nếu cần tải mẫu offline trong app.\n");
+    console.warn("Hãy chép 3 file mẫu Excel này vào thư mục app/templates/ trước khi chạy npm run build nếu cần tải mẫu offline trong app.\n");
   }
 }
 
