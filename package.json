@@ -17,7 +17,7 @@
   "gshUpdate": {
     "repo": "dungxpham1102-boop/ghisohang-offline",
     "setupAssetName": "GhiSoHang-Offline-Setup-1.0.0-x64.exe",
-    "shellVersion": 1
+    "shellVersion": 2
   },
   "build": {
     "appId": "vn.ghisohang.offline.desktop",
